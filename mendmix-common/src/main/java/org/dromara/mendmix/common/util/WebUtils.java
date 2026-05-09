@@ -247,7 +247,10 @@ public class WebUtils {
 		
 		boolean isInner = IpUtils.isInnerIp(request.getServerName());
 		if(!isInner && !internalDomains.isEmpty()){
-			isInner = internalDomains.stream().anyMatch(domain -> request.getServerName().endsWith(domain));
+			final String serverName = request.getServerName();
+			isInner = internalDomains.stream().anyMatch(domain ->
+					serverName.equalsIgnoreCase(domain)
+					|| serverName.toLowerCase().endsWith("." + domain.toLowerCase()));
 		}
 		
 		return isInner;
